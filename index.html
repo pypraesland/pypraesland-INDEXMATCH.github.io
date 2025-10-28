@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Presentasi INDEX MATCH Excel</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .presentation-container {
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .slide {
+            min-height: 100vh;
+            padding: 2rem 3rem 4rem 3rem;
+            box-sizing: border-box;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+
+
+        /* Slide 1 - Profile */
+        .profile-slide {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .profile-header {
+            margin-bottom: 3rem;
+        }
+
+        .profile-name {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #f39c12, #e74c3c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .profile-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 4rem;
+            max-width: 1600px;
+            width: 100%;
+        }
+
+        .profile-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            color: #f39c12;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .work-item, .education-item, .social-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        .icon {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        /* Content Slides */
+        .content-slide {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .slide-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .slide-number {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+        }
+
+        .slide-title {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .slide-content {
+            display: flex;
+            flex-direction: column;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .demo-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            color: #333;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-height: none;
+            overflow: visible;
+        }
+
+        .excel-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .excel-table th, .excel-table td {
+            padding: 0.8rem;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        .excel-table th {
+            background: #2c3e50;
+            color: white;
+            font-weight: bold;
+        }
+
+        .excel-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .formula-box {
+            background: #2c3e50;
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            margin: 1rem 0;
+            position: relative;
+            overflow-x: auto;
+        }
+
+        .formula-box::before {
+            content: "Formula Excel";
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            background: #e74c3c;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .highlight {
+            background: #f39c12;
+            color: white;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .interactive-demo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .demo-input {
+            background: white;
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .demo-input label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .demo-input select, .demo-input input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .demo-result {
+            background: #27ae60;
+            color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .result-value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .slide-separator {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #f39c12, transparent);
+            margin: 3rem 0;
+            opacity: 0.5;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .profile-content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .interactive-demo {
+                grid-template-columns: 1fr;
+            }
+            
+            .slide {
+                padding: 1rem;
+            }
+            
+            .profile-name {
+                font-size: 2rem;
+            }
+            
+            .slide-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="presentation-container"><!-- Slide 1: Profile -->
+   <div class="slide profile-slide" id="slide1">
+    <div class="profile-header">
+     <h1 class="profile-name" id="presenterName">Prahoro Yudo Purwono, S.M., S.S., M.Hum., CHCS.</h1>
+    </div>
+    <div class="profile-content">
+     <div class="profile-section">
+      <h3 class="section-title">
+       <svg class="icon" viewbox="0 0 24 24" fill="currentColor"><path d="M12 2C13.1 2 14 2.9 14 4C14 5.1 13.1 6 12 6C10.9 6 10 5.1 10 4C10 2.9 10.9 2 12 2ZM21 9V7L15 4V6C15 7.1 14.1 8 13 8H11C9.9 8 9 7.1 9 6V4L3 7V9H21ZM21 10H3V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V10Z" />
+       </svg> Riwayat Pendidikan</h3>
+      <div class="education-item">
+       <svg class="icon" viewbox="0 0 24 24" fill="#f39c12"><path d="M12,3L1,9L12,15L21,10.09V17H23V9M5,13.18V17.18L12,21L19,17.18V13.18L12,17L5,13.18Z" />
+       </svg>
+       <div><strong>S2 Ilmu Linguistik</strong><br>
+         Universitas Indonesia
+       </div>
+      </div>
+     </div>
+     <div class="profile-section">
+      <h3 class="section-title">
+       <svg class="icon" viewbox="0 0 24 24" fill="currentColor"><path d="M20,6C20.58,6 21.05,6.2 21.42,6.59C21.8,7 22,7.45 22,8V19C22,19.55 21.8,20 21.42,20.41C21.05,20.8 20.58,21 20,21H4C3.42,21 2.95,20.8 2.58,20.41C2.2,20 2,19.55 2,19V8C2,7.45 2.2,7 2.58,6.59C2.95,6.2 3.42,6 4,6H8V4C8,3.42 8.2,2.95 8.58,2.58C8.95,2.2 9.42,2 10,2H14C14.58,2 15.05,2.2 15.42,2.58C15.8,2.95 16,3.42 16,4V6H20M4,8V19H20V8H4M10,4V6H14V4H10Z" />
+       </svg> Riwayat Pekerjaan</h3>
+      <div class="work-item">
+       <svg class="icon" viewbox="0 0 24 24" fill="#27ae60"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z" />
+       </svg>
+       <div><strong>Learning and Development Lead</strong><br>
+         YEC (2021 - sekarang)
+       </div>
+      </div>
+      <div class="work-item">
+       <svg class="icon" viewbox="0 0 24 24" fill="#3498db"><path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z" />
+       </svg>
+       <div><strong>Copy- and UX Writer Lead</strong><br>
+         Conecworld (2020 - 2021)
+       </div>
+      </div>
+      <div class="work-item">
+       <svg class="icon" viewbox="0 0 24 24" fill="#e74c3c"><path d="M12,3L1,9L12,15L21,10.09V17H23V9M5,13.18V17.18L12,21L19,17.18V13.18L12,17L5,13.18Z" />
+       </svg>
+       <div><strong>Guru Riset</strong><br>
+         SMP Al Falah As Salam (2019 - 2020)
+       </div>
+      </div>
+      <div class="work-item">
+       <svg class="icon" viewbox="0 0 24 24" fill="#9b59b6"><path d="M12,3L1,9L12,15L21,10.09V17H23V9M5,13.18V17.18L12,21L19,17.18V13.18L12,17L5,13.18Z" />
+       </svg>
+       <div><strong>Guru Riset</strong><br>
+         SMPN 55 Surabaya (2018 - 2019)
+       </div>
+      </div>
+      <div class="work-item">
+       <svg class="icon" viewbox="0 0 24 24" fill="#f39c12"><path d="M16,6L18.29,8.29L13.41,13.17L9.41,9.17L2,16.59L3.41,18L9.41,12L13.41,16L19.71,9.71L22,12V6H16Z" />
+       </svg>
+       <div><strong>Project Manager</strong><br>
+         Mawar Publisher (2016 - 2017)
+       </div>
+      </div>
+     </div>
+     <div class="profile-section">
+      <h3 class="section-title">
+       <svg class="icon" viewbox="0 0 24 24" fill="currentColor"><path d="M17,2V2H17V6H17.5A2.5,2.5 0 0,1 20,8.5V16.5A2.5,2.5 0 0,1 17.5,19H6.5A2.5,2.5 0 0,1 4,16.5V8.5A2.5,2.5 0 0,1 6.5,6H7V2H17M16,8H8V16H16V8Z" />
+       </svg> Media Sosial</h3>
+      <div class="social-item">
+       <svg class="icon" viewbox="0 0 24 24" fill="#E4405F"><path d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M7.6,4A3.6,3.6 0 0,0 4,7.6V16.4C4,18.39 5.61,20 7.6,20H16.4A3.6,3.6 0 0,0 20,16.4V7.6C20,5.61 18.39,4 16.4,4H7.6M17.25,5.5A1.25,1.25 0 0,1 18.5,6.75A1.25,1.25 0 0,1 17.25,8A1.25,1.25 0 0,1 16,6.75A1.25,1.25 0 0,1 17.25,5.5M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9Z" />
+       </svg>
+       <div><strong>Instagram</strong><br>
+         pyp_raesland
+       </div>
+      </div>
+      <div class="social-item">
+       <svg class="icon" viewbox="0 0 24 24" fill="#0077B5"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+       </svg>
+       <div><strong>LinkedIn</strong><br>
+         Prahoro Yudo Purwono Raesland
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="slide-separator"></div><!-- Slide 2: Introduction -->
+   <div class="slide content-slide" id="slide2">
+    <div class="slide-header">
+     <div class="slide-number">
+      Slide 2
+     </div>
+     <h2 class="slide-title" id="presentationTitle">Menerapkan INDEX dan MATCH untuk Pencarian Data yang Lebih Dinamis</h2>
+    </div>
+    <div class="slide-content">
+     <div class="demo-container">
+      <h3>Mengapa INDEX dan MATCH?</h3>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0;">
+       <div style="background: #e74c3c; color: white; padding: 1.5rem; border-radius: 8px;">
+        <h4>❌ Masalah dengan VLOOKUP</h4>
+        <ul>
+         <li>Hanya bisa mencari ke kanan</li>
+         <li>Kolom harus berurutan</li>
+         <li>Lambat pada data besar</li>
+         <li>Tidak fleksibel</li>
+        </ul>
+       </div>
+       <div style="background: #27ae60; color: white; padding: 1.5rem; border-radius: 8px;">
+        <h4>✅ Keunggulan INDEX MATCH</h4>
+        <ul>
+         <li>Bisa mencari ke segala arah</li>
+         <li>Lebih cepat dan efisien</li>
+         <li>Sangat fleksibel</li>
+         <li>Tidak tergantung urutan kolom</li>
+        </ul>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="slide-separator"></div><!-- Slide 3: INDEX Function -->
+   <div class="slide content-slide" id="slide3">
+    <div class="slide-header">
+     <div class="slide-number">
+      Slide 3
+     </div>
+     <h2 class="slide-title">Fungsi INDEX</h2>
+    </div>
+    <div class="slide-content">
+     <div class="demo-container">
+      <h3>Cara Kerja Fungsi INDEX</h3>
+      <div class="formula-box">
+       =INDEX(array, row_num, [column_num])
+      </div>
+      <p><strong>INDEX</strong> mengambil nilai dari posisi tertentu dalam array atau range.</p>
+      <table class="excel-table">
+       <thead>
+        <tr>
+         <th>A</th>
+         <th>B</th>
+         <th>C</th>
+         <th>D</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>1</td>
+         <td>Nama</td>
+         <td>Umur</td>
+         <td>Kota</td>
+        </tr>
+        <tr>
+         <td>2</td>
+         <td>Andi</td>
+         <td class="highlight">25</td>
+         <td>Jakarta</td>
+        </tr>
+        <tr>
+         <td>3</td>
+         <td>Budi</td>
+         <td>30</td>
+         <td>Surabaya</td>
+        </tr>
+        <tr>
+         <td>4</td>
+         <td>Citra</td>
+         <td>28</td>
+         <td>Bandung</td>
+        </tr>
+       </tbody>
+      </table>
+      <div class="formula-box">
+       =INDEX(B2:D4, 1, 2) → Hasil: <span class="highlight">25</span>
+      </div>
+      <p>Formula di atas mengambil nilai dari baris ke-1, kolom ke-2 dalam range B2:D4</p>
+     </div>
+    </div>
+   </div>
+   <div class="slide-separator"></div><!-- Slide 4: MATCH Function -->
+   <div class="slide content-slide" id="slide4">
+    <div class="slide-header">
+     <div class="slide-number">
+      Slide 4
+     </div>
+     <h2 class="slide-title">Fungsi MATCH</h2>
+    </div>
+    <div class="slide-content">
+     <div class="demo-container">
+      <h3>Cara Kerja Fungsi MATCH</h3>
+      <div class="formula-box">
+       =MATCH(lookup_value, lookup_array, [match_type])
+      </div>
+      <p><strong>MATCH</strong> mencari posisi (nomor baris/kolom) dari nilai yang dicari.</p>
+      <table class="excel-table">
+       <thead>
+        <tr>
+         <th>A</th>
+         <th>B</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>1</td>
+         <td>Nama</td>
+        </tr>
+        <tr>
+         <td>2</td>
+         <td>Andi</td>
+        </tr>
+        <tr>
+         <td>3</td>
+         <td class="highlight">Budi</td>
+        </tr>
+        <tr>
+         <td>4</td>
+         <td>Citra</td>
+        </tr>
+       </tbody>
+      </table>
+      <div class="formula-box">
+       =MATCH("Budi", B2:B4, 0) → Hasil: <span class="highlight">2</span>
+      </div>
+      <p>Formula di atas mencari posisi "Budi" dalam range B2:B4, hasilnya adalah posisi ke-2</p>
+      <div style="background: #3498db; color: white; padding: 1rem; border-radius: 8px; margin-top: 1rem;"><strong>Match Type:</strong><br>
+        • 0 = Exact match (paling sering digunakan)<br>
+        • 1 = Largest value less than or equal to<br>
+        • -1 = Smallest value greater than or equal to
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="slide-separator"></div><!-- Slide 5: Combining INDEX and MATCH -->
+   <div class="slide content-slide" id="slide5">
+    <div class="slide-header">
+     <div class="slide-number">
+      Slide 5
+     </div>
+     <h2 class="slide-title">Menggabungkan INDEX dan MATCH</h2>
+    </div>
+    <div class="slide-content">
+     <div class="demo-container">
+      <h3>Formula Dasar INDEX MATCH</h3>
+      <div class="formula-box">
+       =INDEX(return_array, MATCH(lookup_value, lookup_array, 0))
+      </div>
+      <table class="excel-table">
+       <thead>
+        <tr>
+         <th>A</th>
+         <th>B</th>
+         <th>C</th>
+         <th>D</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>1</td>
+         <td>Nama</td>
+         <td>Umur</td>
+         <td>Kota</td>
+        </tr>
+        <tr>
+         <td>2</td>
+         <td>Andi</td>
+         <td>25</td>
+         <td>Jakarta</td>
+        </tr>
+        <tr>
+         <td>3</td>
+         <td class="highlight">Budi</td>
+         <td>30</td>
+         <td class="highlight">Surabaya</td>
+        </tr>
+        <tr>
+         <td>4</td>
+         <td>Citra</td>
+         <td>28</td>
+         <td>Bandung</td>
+        </tr>
+       </tbody>
+      </table>
+      <div class="formula-box">
+       =INDEX(D2:D4, MATCH("Budi", B2:B4, 0))
+      </div>
+      <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin: 1rem 0; border-left: 4px solid #3498db;">
+       <h4>Langkah demi Langkah:</h4>
+       <ol>
+        <li><strong>MATCH("Budi", B2:B4, 0)</strong> → Mencari posisi "Budi" = 2</li>
+        <li><strong>INDEX(D2:D4, 2)</strong> → Mengambil nilai dari posisi ke-2 di kolom D</li>
+        <li><strong>Hasil:</strong> <span class="highlight">Surabaya</span></li>
+       </ol>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="slide-separator"></div><!-- Slide 6: Interactive Demo -->
+   <div class="slide content-slide" id="slide6">
+    <div class="slide-header">
+     <div class="slide-number">
+      Slide 6
+     </div>
+     <h2 class="slide-title">Demo Interaktif</h2>
+    </div>
+    <div class="slide-content">
+     <div class="demo-container">
+      <h3>Coba Sendiri INDEX MATCH</h3>
+      <div class="interactive-demo">
+       <div class="demo-input"><label for="searchName">Pilih Nama untuk Dicari:</label> <select id="searchName"> <option value="Andi">Andi</option> <option value="Budi">Budi</option> <option value="Citra">Citra</option> <option value="Doni">Doni</option> <option value="Eka">Eka</option> </select> <label for="searchColumn" style="margin-top: 1rem;">Pilih Data yang Ingin Ditampilkan:</label> <select id="searchColumn"> <option value="umur">Umur</option> <option value="kota">Kota</option> <option value="gaji">Gaji</option> </select>
+       </div>
+       <div class="demo-result">
+        <h4>Hasil Pencarian</h4>
+        <div class="result-value" id="searchResult">
+         25
+        </div>
+        <div id="formulaUsed">
+         =INDEX(C2:C6, MATCH("Andi", B2:B6, 0))
+        </div>
+       </div>
+      </div>
+      <table class="excel-table" style="margin-top: 2rem;">
+       <thead>
+        <tr>
+         <th>Nama</th>
+         <th>Umur</th>
+         <th>Kota</th>
+         <th>Gaji</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>Andi</td>
+         <td>25</td>
+         <td>Jakarta</td>
+         <td>Rp 8.000.000</td>
+        </tr>
+        <tr>
+         <td>Budi</td>
+         <td>30</td>
+         <td>Surabaya</td>
+         <td>Rp 9.500.000</td>
+        </tr>
+        <tr>
+         <td>Citra</td>
+         <td>28</td>
+         <td>Bandung</td>
+         <td>Rp 8.750.000</td>
+        </tr>
+        <tr>
+         <td>Doni</td>
+         <td>32</td>
+         <td>Medan</td>
+         <td>Rp 10.000.000</td>
+        </tr>
+        <tr>
+         <td>Eka</td>
+         <td>26</td>
+         <td>Yogyakarta</td>
+         <td>Rp 7.500.000</td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="slide-separator"></div><!-- Slide 7: Two-Way Lookup -->
+   <div class="slide content-slide" id="slide7">
+    <div class="slide-header">
+     <div class="slide-number">
+      Slide 7
+     </div>
+     <h2 class="slide-title">Two-Way Lookup (Pencarian 2 Arah)</h2>
+    </div>
+    <div class="slide-content">
+     <div class="demo-container">
+      <h3>INDEX MATCH untuk Pencarian Baris dan Kolom</h3>
+      <div class="formula-box">
+       =INDEX(data_array, MATCH(row_lookup, row_array, 0), MATCH(col_lookup, col_array, 0))
+      </div>
+      <table class="excel-table">
+       <thead>
+        <tr>
+         <th></th>
+         <th>Jan</th>
+         <th>Feb</th>
+         <th>Mar</th>
+         <th>Apr</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td><strong>Jakarta</strong></td>
+         <td>100</td>
+         <td>120</td>
+         <td>110</td>
+         <td>130</td>
+        </tr>
+        <tr>
+         <td><strong>Surabaya</strong></td>
+         <td>80</td>
+         <td class="highlight">95</td>
+         <td>85</td>
+         <td>100</td>
+        </tr>
+        <tr>
+         <td><strong>Bandung</strong></td>
+         <td>70</td>
+         <td>75</td>
+         <td>80</td>
+         <td>85</td>
+        </tr>
+       </tbody>
+      </table>
+      <div class="formula-box">
+       =INDEX(B2:E4, MATCH("Surabaya", A2:A4, 0), MATCH("Feb", B1:E1, 0))
+      </div>
+      <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin: 1rem 0; border-left: 4px solid #e74c3c;">
+       <h4>Penjelasan:</h4>
+       <ol>
+        <li><strong>MATCH("Surabaya", A2:A4, 0)</strong> → Mencari baris Surabaya = 2</li>
+        <li><strong>MATCH("Feb", B1:E1, 0)</strong> → Mencari kolom Feb = 1</li>
+        <li><strong>INDEX(B2:E4, 2, 1)</strong> → Mengambil nilai dari baris 2, kolom 1</li>
+        <li><strong>Hasil:</strong> <span class="highlight">95</span></li>
+       </ol>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="slide-separator"></div><!-- Slide 8: Advanced Techniques -->
+   <div class="slide content-slide" id="slide8">
+    <div class="slide-header">
+     <div class="slide-number">
+      Slide 8
+     </div>
+     <h2 class="slide-title">Teknik Lanjutan</h2>
+    </div>
+    <div class="slide-content">
+     <div class="demo-container">
+      <h3>Multiple Criteria dengan INDEX MATCH</h3>
+      <div class="formula-box">
+       =INDEX(return_array, MATCH(1, (criteria1=range1)*(criteria2=range2), 0))
+      </div>
+      <p><em>*Formula ini harus dimasukkan sebagai Array Formula (Ctrl+Shift+Enter)</em></p>
+      <table class="excel-table">
+       <thead>
+        <tr>
+         <th>Nama</th>
+         <th>Departemen</th>
+         <th>Kota</th>
+         <th>Gaji</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>Andi</td>
+         <td>IT</td>
+         <td>Jakarta</td>
+         <td>8.000.000</td>
+        </tr>
+        <tr>
+         <td>Budi</td>
+         <td>Finance</td>
+         <td>Jakarta</td>
+         <td>7.500.000</td>
+        </tr>
+        <tr>
+         <td>Citra</td>
+         <td class="highlight">IT</td>
+         <td class="highlight">Jakarta</td>
+         <td class="highlight">8.000.000</td>
+        </tr>
+       </tbody>
+      </table>
+      <div class="formula-box">
+       =INDEX(D2:D4, MATCH(1, (B2:B4="IT")*(C2:C4="Jakarta"), 0))
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+       <div style="background: #3498db; color: white; padding: 1.5rem; border-radius: 8px;">
+        <h4>🔍 Approximate Match</h4>
+        <p>Gunakan match_type = 1 untuk mencari nilai terdekat yang lebih kecil atau sama</p>
+        <div style="background: rgba(255,255,255,0.2); padding: 0.5rem; border-radius: 4px; font-family: monospace;">
+         MATCH(85, A1:A10, 1)
+        </div>
+       </div>
+       <div style="background: #9b59b6; color: white; padding: 1.5rem; border-radius: 8px;">
+        <h4>⚡ Wildcard Search</h4>
+        <p>Gunakan * dan ? untuk pencarian dengan pola</p>
+        <div style="background: rgba(255,255,255,0.2); padding: 0.5rem; border-radius: 4px; font-family: monospace;">
+         MATCH("And*", A1:A10, 0)
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="slide-separator"></div><!-- Slide 9: Performance Tips -->
+   <div class="slide content-slide" id="slide9">
+    <div class="slide-header">
+     <div class="slide-number">
+      Slide 9
+     </div>
+     <h2 class="slide-title">Tips Optimasi Performance</h2>
+    </div>
+    <div class="slide-content">
+     <div class="demo-container">
+      <h3>Membuat INDEX MATCH Lebih Cepat</h3>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0;">
+       <div style="background: #27ae60; color: white; padding: 1.5rem; border-radius: 8px;">
+        <h4>✅ Best Practices</h4>
+        <ul>
+         <li>Gunakan range yang spesifik, bukan seluruh kolom</li>
+         <li>Urutkan data untuk approximate match</li>
+         <li>Gunakan named ranges untuk kemudahan</li>
+         <li>Hindari volatile functions dalam criteria</li>
+        </ul>
+       </div>
+       <div style="background: #e74c3c; color: white; padding: 1.5rem; border-radius: 8px;">
+        <h4>❌ Yang Harus Dihindari</h4>
+        <ul>
+         <li>Range yang terlalu besar (A:A, 1:1)</li>
+         <li>Nested IF dalam criteria</li>
+         <li>Array formula yang tidak perlu</li>
+         <li>Mixed data types dalam lookup array</li>
+        </ul>
+       </div>
+      </div>
+      <div style="background: #f39c12; color: white; padding: 1.5rem; border-radius: 8px; margin: 2rem 0;">
+       <h4>🚀 Pro Tip: Named Ranges</h4>
+       <div class="formula-box" style="background: rgba(255,255,255,0.2); margin: 1rem 0;">
+        =INDEX(SalaryData, MATCH(EmployeeName, NameList, 0))
+       </div>
+       <p>Lebih mudah dibaca dan di-maintain daripada:</p>
+       <div class="formula-box" style="background: rgba(255,255,255,0.2);">
+        =INDEX($D$2:$D$100, MATCH(A1, $B$2:$B$100, 0))
+       </div>
+      </div>
+      <div style="background: #3498db; color: white; padding: 1.5rem; border-radius: 8px;">
+       <h4>📊 Perbandingan Kecepatan</h4>
+       <table style="width: 100%; color: white;">
+        <tbody>
+         <tr>
+          <td><strong>VLOOKUP</strong></td>
+          <td>Baseline (1x)</td>
+         </tr>
+         <tr>
+          <td><strong>INDEX MATCH</strong></td>
+          <td>2-3x lebih cepat</td>
+         </tr>
+         <tr>
+          <td><strong>INDEX MATCH (sorted)</strong></td>
+          <td>5-10x lebih cepat</td>
+         </tr>
+        </tbody>
+       </table>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="slide-separator"></div><!-- Slide 10: Summary -->
+   <div class="slide content-slide" id="slide10">
+    <div class="slide-header">
+     <div class="slide-number">
+      Slide 10
+     </div>
+     <h2 class="slide-title">Kesimpulan &amp; Latihan</h2>
+    </div>
+    <div class="slide-content">
+     <div class="demo-container">
+      <h3>Rangkuman INDEX MATCH</h3>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0;">
+       <div>
+        <h4 style="color: #2c3e50;">🎯 Key Points</h4>
+        <ul style="line-height: 1.8;">
+         <li><strong>INDEX</strong> mengambil nilai dari posisi tertentu</li>
+         <li><strong>MATCH</strong> mencari posisi dari nilai tertentu</li>
+         <li>Kombinasi keduanya sangat powerful</li>
+         <li>Lebih fleksibel dari VLOOKUP</li>
+         <li>Performa lebih baik pada data besar</li>
+        </ul>
+       </div>
+       <div>
+        <h4 style="color: #2c3e50;">📝 Formula Template</h4>
+        <div class="formula-box" style="font-size: 0.9rem;">
+         =INDEX(return_range, MATCH(lookup_value, lookup_range, 0))
+        </div>
+        <div class="formula-box" style="font-size: 0.9rem;">
+         =INDEX(data_array, MATCH(row_value, row_range, 0), MATCH(col_value, col_range, 0))
+        </div>
+       </div>
+      </div>
+      <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2rem; border-radius: 15px; text-align: center; margin: 2rem 0;">
+       <h3>🎉 Selamat!</h3>
+       <p style="font-size: 1.2rem; margin: 1rem 0;">Anda telah menguasai INDEX dan MATCH untuk pencarian data yang lebih dinamis!</p>
+       <div style="background: rgba(255,255,255,0.2); padding: 1rem; border-radius: 8px; margin: 1rem 0;"><strong>Selanjutnya:</strong> Praktikkan dengan data Anda sendiri dan eksplorasi kombinasi dengan fungsi lain seperti IFERROR, SUMIFS, dan COUNTIFS
+       </div>
+      </div>
+      <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px; color: #2c3e50;">
+       <h4>💡 Latihan Mandiri</h4>
+       <ol>
+        <li>Buat database karyawan dengan INDEX MATCH untuk pencarian gaji</li>
+        <li>Implementasikan two-way lookup untuk data penjualan bulanan</li>
+        <li>Kombinasikan dengan IFERROR untuk handling error</li>
+        <li>Coba multiple criteria dengan array formula</li>
+       </ol>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+        // Sample data for interactive demo
+        const sampleData = {
+            "Andi": { umur: 25, kota: "Jakarta", gaji: "Rp 8.000.000" },
+            "Budi": { umur: 30, kota: "Surabaya", gaji: "Rp 9.500.000" },
+            "Citra": { umur: 28, kota: "Bandung", gaji: "Rp 8.750.000" },
+            "Doni": { umur: 32, kota: "Medan", gaji: "Rp 10.000.000" },
+            "Eka": { umur: 26, kota: "Yogyakarta", gaji: "Rp 7.500.000" }
+        };
+
+        // Default config for Element SDK
+        const defaultConfig = {
+            presenter_name: "Prahoro Yudo Purwono, S.M., S.S., M.Hum., CHCS.",
+            presentation_title: "Menerapkan INDEX dan MATCH untuk Pencarian Data yang Lebih Dinamis",
+            company_name: "YEC"
+        };
+
+        function updateInteractiveDemo() {
+            const searchName = document.getElementById('searchName');
+            const searchColumn = document.getElementById('searchColumn');
+            
+            if (!searchName || !searchColumn) return;
+            
+            const result = sampleData[searchName.value][searchColumn.value];
+            
+            document.getElementById('searchResult').textContent = result;
+            
+            const columnMap = {
+                'umur': 'C2:C6',
+                'kota': 'D2:D6', 
+                'gaji': 'E2:E6'
+            };
+            
+            document.getElementById('formulaUsed').textContent = 
+                `=INDEX(${columnMap[searchColumn.value]}, MATCH("${searchName.value}", B2:B6, 0))`;
+        }
+
+        // Element SDK implementation
+        async function onConfigChange(config) {
+            const presenterNameEl = document.getElementById('presenterName');
+            const presentationTitleEl = document.getElementById('presentationTitle');
+            
+            if (presenterNameEl) {
+                presenterNameEl.textContent = config.presenter_name || defaultConfig.presenter_name;
+            }
+            if (presentationTitleEl) {
+                presentationTitleEl.textContent = config.presentation_title || defaultConfig.presentation_title;
+            }
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [
+                    {
+                        get: () => config.primary_color || "#667eea",
+                        set: (value) => {
+                            config.primary_color = value;
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ primary_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.secondary_color || "#2c3e50", 
+                        set: (value) => {
+                            config.secondary_color = value;
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ secondary_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.accent_color || "#f39c12",
+                        set: (value) => {
+                            config.accent_color = value;
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ accent_color: value });
+                            }
+                        }
+                    }
+                ],
+                borderables: [],
+                fontEditable: {
+                    get: () => config.font_family || "Segoe UI",
+                    set: (value) => {
+                        config.font_family = value;
+                        if (window.elementSdk) {
+                            window.elementSdk.setConfig({ font_family: value });
+                        }
+                    }
+                },
+                fontSizeable: {
+                    get: () => config.font_size || 16,
+                    set: (value) => {
+                        config.font_size = value;
+                        if (window.elementSdk) {
+                            window.elementSdk.setConfig({ font_size: value });
+                        }
+                    }
+                }
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["presenter_name", config.presenter_name || defaultConfig.presenter_name],
+                ["presentation_title", config.presentation_title || defaultConfig.presentation_title],
+                ["company_name", config.company_name || defaultConfig.company_name]
+            ]);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Setup interactive demo
+            const searchName = document.getElementById('searchName');
+            const searchColumn = document.getElementById('searchColumn');
+            
+            if (searchName && searchColumn) {
+                searchName.addEventListener('change', updateInteractiveDemo);
+                searchColumn.addEventListener('change', updateInteractiveDemo);
+                updateInteractiveDemo();
+            }
+
+            // Initialize Element SDK
+            if (window.elementSdk) {
+                window.elementSdk.init({
+                    defaultConfig,
+                    onConfigChange,
+                    mapToCapabilities,
+                    mapToEditPanelValues
+                });
+            }
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9956fb45b449fcfa',t:'MTc2MTYxODMxNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
